@@ -1,0 +1,20 @@
+name: leica_mica_double_dash
+display_name: "Leica MICA"
+builtin: true
+vendor: leica
+fov_separator: "--"
+sibling_pattern: '--C(\d{2})$'
+rules:
+  - marker_id: dapi
+    pattern: "--C00"
+  - marker_id: arl13b
+    pattern: "--C01"
+  - marker_id: pericentrin
+    pattern: "--C02"
+default_marker_by_index:
+  0: dapi
+  1: arl13b
+  2: pericentrin
+non_channel_patterns:
+  - pattern: '_overlay$'
+    category: composite

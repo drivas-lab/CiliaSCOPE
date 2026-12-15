@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: Please cite the version of CiliaSCOPE used in your work.
+type: software
+title: CiliaSCOPE
+authors:
+- family-names: Kang
+  given-names: Yunjun
+  affiliation: Drivas Lab, University of Pennsylvania
+version: 0.6.0
+date-released: 2026-12-15
+repository-code: "https://github.com/drivas-lab/CiliaSCOPE"

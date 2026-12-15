@@ -1,0 +1,37 @@
+name: keyence_bzx_analyzer_cube_suffix
+display_name: "Keyence BZ-X Analyzer"
+builtin: true
+vendor: keyence
+fov_separator: "_"
+sibling_pattern: null
+rules:
+  - marker_id: dapi
+    pattern: '(?i)_dapi$'
+    is_regex: true
+  - marker_id: arl13b
+    pattern: '(?i)_gfp$'
+    is_regex: true
+  - marker_id: arl13b
+    pattern: '(?i)_fitc$'
+    is_regex: true
+  - marker_id: pericentrin
+    pattern: '(?i)_rfp$'
+    is_regex: true
+  - marker_id: pericentrin
+    pattern: '(?i)_tritc$'
+    is_regex: true
+  - marker_id: pericentrin
+    pattern: '(?i)_texasred$'
+    is_regex: true
+  - marker_id: pericentrin
+    pattern: '(?i)_cy3$'
+    is_regex: true
+  - marker_id: brightfield
+    pattern: '(?i)_bf$'
+    is_regex: true
+default_marker_by_index: null
+non_channel_patterns:
+  - pattern: '(?i)_ovly$'
+    category: composite
+  - pattern: '(?i)_small$'
+    category: preview

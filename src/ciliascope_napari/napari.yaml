@@ -1,0 +1,13 @@
+name: ciliascope
+display_name: CiliaSCOPE
+schema_version: 0.2.1
+
+contributions:
+  commands:
+    - id: ciliascope.analyzer_widget
+      title: Open CiliaSCOPE Workbench
+      python_name: ciliascope_napari.shell.dock:CiliaScopeWidget
+
+  widgets:
+    - command: ciliascope.analyzer_widget
+      display_name: CiliaSCOPE Workbench

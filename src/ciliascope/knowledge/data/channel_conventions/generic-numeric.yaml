@@ -1,0 +1,18 @@
+name: generic_numeric
+display_name: "Numbered channel files"
+builtin: true
+vendor: null
+fov_separator: "_"
+sibling_pattern: null
+rules:
+  - marker_id: dapi
+    pattern: '(?:^|(?<![_\-])[_\-])c(?:h)?0{1,2}(?:$|[_\-.])'
+    is_regex: true
+  - marker_id: arl13b
+    pattern: '(?:^|(?<![_\-])[_\-])c(?:h)?0?1(?:$|[_\-.])'
+    is_regex: true
+  - marker_id: pericentrin
+    pattern: '(?:^|(?<![_\-])[_\-])c(?:h)?0?2(?:$|[_\-.])'
+    is_regex: true
+default_marker_by_index: null
+non_channel_patterns: []

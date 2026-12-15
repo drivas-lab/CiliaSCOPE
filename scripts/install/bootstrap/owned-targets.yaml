@@ -1,0 +1,15 @@
+owned_targets:
+  - .pixi/envs/ciliascope
+  - pixi.toml
+  - pixi.lock
+  - wheels
+  - knowledge
+  - Start CiliaSCOPE.command
+  - Start CiliaSCOPE.bat
+  - ANNOTATING.md
+  - PLATFORM.txt
+  - SHA256SUMS
+  - bundle-provenance.yaml
+  - attestations
+  - owned-targets.yaml
+  - models

@@ -1,0 +1,161 @@
+# Core morphology for cilium fields segmented by the conditioned cilium
+# cascade.
+#
+# The panel is what a ciliation experiment needs: a centerline, its
+# arclength, which end of it sits at the nucleus, the mask footprint, and
+# how much of each declared stain sits in the cilium. Everything else is
+# explicitly not measured, so no column appears that this profile has not
+# committed to.
+#
+# The profile traces the centerline with `skeletonize` and measures its
+# arclength with a cubic B-spline. It assigns the base and tip using
+# `base_point_then_nucleus_proximity` and computes area with
+# `area_um2_regionprops`. Stain intensity uses `masked_reduction` and
+# the `local_ring_median` background defined below.
+#
+# A stain's intensity is in detector units. Comparing it between folders
+# is meaningful only when they were acquired with the same settings.
+#
+# This profile accepts the cilium model's parent-nucleus assignments
+# (`model_cascade`). These links can affect percent ciliation before
+# manual review. Each cilium row records the source of its assignment.
+preset:
+  name: cascade_core_morphology
+  title: Core morphology
+  summary: >
+    Cilium length, base and tip designation, mask area, and each declared
+    stain's intensity in the cilium, raw and with its local background
+    subtracted, with percent ciliation derived from the cilium model's own
+    parent-nucleus assignments.
+  status: calibrated
+  caveat: >
+    Length, base/tip, area, stain intensity, and percent ciliation from
+    predicted masks.
+profile_id: cascade_core_morphology
+field_aggregator:
+  # Image edges whose touching objects every statistic leaves out (top,
+  # bottom, left, right); none here. Each count follows its own object: a
+  # nucleus on an excluded edge leaves the nucleus counts, a cilium on one
+  # leaves the per-cilium statistics, a counted nucleus is still ciliated by
+  # a linked cilium the frame cuts, and an interior cilium still counts when
+  # its nucleus touches an excluded edge. The objects keep their rows, named
+  # in excluded_by. The Measure tab or --exclude-edge can state edges for a run.
+  excluded_edges: []
+ciliation_eligibility:
+  # The reviewed sources, the explicit proximity prediction, the cascade's
+  # own assignment, and the withdrawn duplicate the solitary-cilium rule
+  # produced. Excluding the cascade would leave percent ciliation blank on
+  # every predicted package while the parentage was in fact fully resolved;
+  # excluding its withdrawn partner would blank it on every confluent field,
+  # where a second cilium routinely loses the contest for a shared nucleus.
+  accepted_parent_assignment_sources:
+  - annotator
+  - orphan
+  - proximity_predicted
+  - proximity_predicted_demoted
+  - model_cascade
+  - model_cascade_demoted
+  unresolved_parent_policy: excluded_from_numerator
+  multiple_cilia_per_nucleus_policy: numerator_once
+local_nucleus_density:
+  enabled: false
+  radius_um: null
+  distance_mode: null
+  include_self: null
+estimators:
+  skeleton_path:
+    estimator_id: skeletonize
+    quantity: skeleton_path
+    parameters: {}
+    version: 1.0.0
+  length:
+    estimator_id: bspline
+    quantity: length
+    parameters: {}
+    version: 1.0.0
+  curvature:
+    estimator_id: not_measured
+    quantity: curvature
+    parameters: {}
+    version: 1.0.0
+  width:
+    estimator_id: not_measured
+    quantity: width
+    parameters: {}
+    version: 1.0.0
+  tangent:
+    estimator_id: not_measured
+    quantity: tangent
+    parameters: {}
+    version: 1.0.0
+  intensity_profile:
+    estimator_id: not_measured
+    quantity: intensity_profile
+    parameters: {}
+    version: 1.0.0
+  tip_base:
+    estimator_id: base_point_then_nucleus_proximity
+    quantity: tip_base
+    parameters: {}
+    version: 1.0.0
+  orientation:
+    estimator_id: not_measured
+    quantity: orientation
+    parameters: {}
+    version: 1.0.0
+  distribution_shape:
+    estimator_id: not_measured
+    quantity: distribution_shape
+    parameters: {}
+    version: 1.0.0
+  area_um2:
+    estimator_id: area_um2_regionprops
+    quantity: area_um2
+    parameters: {}
+    version: 1.0.0
+  perimeter_um:
+    estimator_id: not_measured
+    quantity: perimeter_um
+    parameters: {}
+    version: 1.0.0
+  form_factor:
+    estimator_id: not_measured
+    quantity: form_factor
+    parameters: {}
+    version: 1.0.0
+  eccentricity:
+    estimator_id: not_measured
+    quantity: eccentricity
+    parameters: {}
+    version: 1.0.0
+  axis_major_length_um:
+    estimator_id: not_measured
+    quantity: axis_major_length_um
+    parameters: {}
+    version: 1.0.0
+  axis_minor_length_um:
+    estimator_id: not_measured
+    quantity: axis_minor_length_um
+    parameters: {}
+    version: 1.0.0
+  intensity_within_mask:
+    estimator_id: masked_reduction
+    quantity: intensity_within_mask
+    parameters: {}
+    version: 1.0.0
+  background_subtracted_intensity:
+    estimator_id: local_ring_median
+    quantity: background_subtracted_intensity
+    parameters:
+      # The Drivas lab's definition of a cilium's local background
+      # (2026-11-21), not a published method and not fitted to data. The
+      # mask is grown by 0.25 um to collect the light the optics spread
+      # past its edge; the background is the median of a ring 1.5 um wide
+      # that starts 0.13 um beyond the grown region and stays clear of
+      # every cilium's grown region; the base-to-tip profile is binned
+      # every 0.25 um of arclength.
+      growth_um: 0.25
+      ring_gap_um: 0.13
+      ring_width_um: 1.5
+      bin_um: 0.25
+    version: 1.0.0

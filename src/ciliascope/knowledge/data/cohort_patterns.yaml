@@ -1,0 +1,27 @@
+# Folder-name regex patterns for cohort-metadata extraction.
+#
+# These three entries are EXAMPLES chosen for their named-group structure,
+# not for matching any particular lab's data. Labs can register shared patterns
+# with a cohort_patterns.yaml overlay in ~/.ciliascope/knowledge/, in the directory
+# named by CILIASCOPE_KNOWLEDGE_PACK, or in an annotator bundle's root-level
+# knowledge/ directory; annotators can also register local patterns through the
+# napari Settings tab. Project overlays with the same name replace built-ins,
+# and local Settings patterns are tried before these examples in the Load tab.
+#
+# Patterns that encode one lab's folder-naming conventions do not belong in
+# this default set; register them through an overlay instead.
+#
+# Each pattern is tried in declared order; the first match wins. Named groups
+# become metadata field names. Group names that match a SamplePackage cohort
+# field (replicate, position, objective, acquisition_date) or editable metadata
+# fields (slide, microscope, protocol, condition) are pre-filled in the loader
+# UI with source "folder_name"; other named groups are ignored by the current
+# loader surface.
+
+patterns:
+  - name: condition_replicate_position
+    regex: '^(?P<condition>[a-zA-Z][a-zA-Z0-9_]*)_(?P<replicate>\d+)_(?P<position>\d+)$'
+  - name: slide_position
+    regex: '^slide_?(?P<slide>\d+)_pos_?(?P<position>\d+)$'
+  - name: iso_dated_run
+    regex: '^(?P<acquisition_date>\d{4}-\d{2}-\d{2})_.*$'

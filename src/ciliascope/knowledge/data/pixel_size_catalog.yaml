@@ -1,0 +1,34 @@
+# Pixel-size suggestion catalog for the Load tab's recovery UI.
+#
+# Four pixel sizes spanning the orders of magnitude a cilium-imaging user
+# is likely to encounter. The first three are Nyquist-sampling pixel sizes
+# (pixel_size = 488 nm / (4 * NA * extra magnification)); the fourth is the
+# camera-limited pixel size of a 10x survey scan, which no Nyquist formula
+# produces. The user can always type a value the catalog does not list.
+#
+#   0.05 µm/px: 488 nm / (4 * 1.45 NA * 1.7x), 100x / 1.45 NA confocal with optovar
+#   0.09 µm/px: 488 nm / (4 * 1.4 NA), 60x / 1.4 NA confocal, project typical
+#   0.20 µm/px: 488 nm / (4 * 0.95 NA * 0.65x), 40x / 0.95 NA or 60x with 2x2 binning
+#   1.00 µm/px: a 10 µm camera pixel behind a 10x objective, widefield survey scan
+
+# The pixel size a real system records depends on its camera and can differ
+# from these by tens of percent: a 6.5 µm camera pixel behind a 60x objective
+# with no extra magnification is 6.5 µm / 60 = 0.108 µm/px, 20% above the
+# 0.09 entry.
+#
+# Each ``tooltip`` names the imaging setup its value is typical of. The
+# Images tab shows it beside the value in the list a person picks from, so
+# it is written as a microscopist names the setup, without the derivation,
+# and says that the value is typical and not that setup's own: a person whose
+# setup is listed still checks the pixel size their system records, because
+# picking 0.09 for a 0.108 µm/px system puts a 20% error in every length.
+
+entries:
+  - value_um: 0.05
+    tooltip: "typical for 100x / 1.45 NA confocal with optovar; check your system"
+  - value_um: 0.09
+    tooltip: "typical for 60x / 1.4 NA confocal; check your system"
+  - value_um: 0.20
+    tooltip: "typical for 40x / 0.95 NA or 60x with 2x2 binning; check your system"
+  - value_um: 1.00
+    tooltip: "typical for a 10x widefield survey scan; check your system"

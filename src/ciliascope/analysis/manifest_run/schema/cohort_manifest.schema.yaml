@@ -1,0 +1,113 @@
+schema_name: ciliascope.analysis.cohort_manifest
+schema_version: "1.7"
+required:
+  - cohort_name
+  - manifest_schema_version
+  - experimental_design
+  - hierarchy
+  - randomization
+  - topology_disposition
+  - analyses_by_family
+  - analysis_recipe
+  - samples
+allowed:
+  - cohort_name
+  - manifest_schema_version
+  - experimental_design
+  - hierarchy
+  - randomization
+  - topology_disposition
+  - biological_unit_modality
+  - reference_condition
+  - ordered_condition
+  - paper_family_id
+  - measurement_profile_fingerprint
+  - measurement_profile_path
+  - analysis_recipe
+  - analysis_recipe_path
+  - mixed_measurement_profile
+  - profile_partition
+  - profile_paths
+  - analyses_by_family
+  - samples
+  - pseudoreplication_rationale
+  - markers
+  - default_channel_bindings
+hierarchy_level_required:
+  - level_id
+  - row_field
+hierarchy_level_allowed:
+  - level_id
+  - row_field
+randomization_required:
+  - level_id
+randomization_allowed:
+  - level_id
+topology_disposition_required:
+  - status
+  - reason_code
+  - inference_eligible
+  - topology_receipt_semantic_sha256
+topology_disposition_allowed:
+  - status
+  - reason_code
+  - inference_eligible
+  - topology_receipt_semantic_sha256
+default_channel_binding_required:
+  - signature
+  - bindings
+default_channel_binding_allowed:
+  - signature
+  - bindings
+marker_required:
+  - marker_id
+  - display_name
+marker_allowed:
+  - marker_id
+  - display_name
+  - aliases
+  # Read only so manifests that record an empty family list stay readable;
+  # the marker reader refuses a non-empty one.
+  - binds_as
+  - bindable
+  - category
+  - default_lut_id
+  - default_contrast_bounds
+  - primary_source
+  - notes
+analysis_family_required:
+  - properties
+  - analysis_intent
+  - analysis_shape
+  - mtc_method
+analysis_family_allowed:
+  - properties
+  - analysis_intent
+  - analysis_shape
+  - mtc_method
+  - requires_reference_condition
+sample_required:
+  - sample_id
+  - condition
+  - measurement_run_manifest_path
+sample_allowed:
+  - sample_id
+  - measured_sample_id
+  - package_dir
+  - condition
+  - measurement_run_manifest_path
+  - condition_order
+  - biological_replicate_id
+  - animal_id
+  - organoid_id
+  - patient_line_id
+  - well_id
+  - technical_replicate_id
+  - microscope
+  - annotator
+  - batch_id
+  - cell_line
+  - differentiation_batch_id
+  - reference_axis_deg
+  - acquisition_timestamp_utc
+  - notes

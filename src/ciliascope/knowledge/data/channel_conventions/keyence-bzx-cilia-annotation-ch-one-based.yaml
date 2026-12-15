@@ -1,0 +1,21 @@
+name: keyence_bzx_cilia_annotation_ch_one_based
+display_name: "Keyence BZ-X"
+builtin: true
+vendor: keyence
+fov_separator: "_"
+sibling_pattern: '(?i:_ch)(\d{3})$'
+rules:
+  - marker_id: dapi
+    pattern: '_CH001$'
+    is_regex: true
+  - marker_id: arl13b
+    pattern: '_CH002$'
+    is_regex: true
+  - marker_id: pericentrin
+    pattern: '_CH003$'
+    is_regex: true
+default_marker_by_index:
+  1: dapi
+  2: arl13b
+  3: pericentrin
+non_channel_patterns: []

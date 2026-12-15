@@ -1,0 +1,20 @@
+name: leica_lasx_per_image
+display_name: "Leica LAS X"
+builtin: true
+vendor: leica
+fov_separator: "_"
+sibling_pattern: '_ch(\d{2})$'
+rules:
+  - marker_id: dapi
+    pattern: "_ch00"
+  - marker_id: arl13b
+    pattern: "_ch01"
+  - marker_id: pericentrin
+    pattern: "_ch02"
+default_marker_by_index:
+  0: dapi
+  1: arl13b
+  2: pericentrin
+non_channel_patterns:
+  - pattern: '_overlay$'
+    category: composite

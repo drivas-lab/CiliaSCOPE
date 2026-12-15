@@ -1,0 +1,112 @@
+[workspace]
+name = "ciliascope"
+version = "0.1.0"
+description = "CiliaSCOPE runtime for 2D immunofluorescence microscopy: predict, measure, analyze, and fine-tune."
+channels = ["conda-forge"]
+platforms = ["win-64", "osx-arm64"]
+
+# Base: the light scientific and desktop stack shared by every environment.
+# Torch is deliberately absent here so each environment selects its own backend
+# (CUDA-capable PyPI wheels or conda-forge CPU/MPS) without a double-torch
+# conflict. The default Windows runtime uses a GPU when its driver permits it.
+[dependencies]
+python = ">=3.12,<3.13"
+numpy = ">=1.26"
+# Match the cache interface supported by the measurement kernels before solving PyPI dependencies.
+numba = ">=0.65,<0.68"
+scipy = "==1.18.1"
+safetensors = ">=0.4"
+scikit-image = ">=0.24"
+shapely = ">=2.0"
+tifffile = ">=2024.1"
+zarr = ">=3.1"
+pyyaml = ">=5.4"
+packaging = ">=21"
+psutil = ">=5.9"
+napari = ">=0.7,<0.8"
+pyside6 = ">=6.7"
+npe2 = ">=0.7"
+matplotlib = ">=3.8"
+statsmodels = ">=0.14"
+pip = "*"
+
+# The CiliaSCOPE application wheel sits inside the bundle under ./wheels/; the
+# deep-learning runners resolve their remaining dependencies from PyPI. Declared
+# once at the workspace level so every environment sees the bundled wheel.
+[pypi-options]
+find-links = [{ path = "./wheels/" }]
+extra-index-urls = ["https://pypi.org/simple"]
+# Install prebuilt wheels only. The lock must never pick a release that ships
+# a wheel for one platform and only a source archive for the other: the first
+# launch would have to compile it on the annotator's computer.
+no-build = true
+
+# Prediction uses CUDA-capable wheels on Windows, including their CPU backend
+# for machines without a usable GPU. Apple Silicon keeps conda-forge's MPS
+# runtime to avoid mixing its OpenMP library with a PyPI Torch build.
+[feature.runtime-torch.target.win-64.dependencies]
+# Keep NumPy/SciPy from loading MKL's second Intel OpenMP beside CUDA Torch.
+libblas = { version = "*", build = "*openblas" }
+# Torch 2.13 requires this minimum; an older conda lock must not pin below it.
+setuptools = ">=77.0.3"
+
+[feature.runtime-torch.target.win-64.pypi-dependencies]
+torch = { version = "==2.13.0", index = "https://download.pytorch.org/whl/cu130" }
+torchvision = { version = "==0.28.0", index = "https://download.pytorch.org/whl/cu130" }
+
+[feature.runtime-torch.target.osx-arm64.dependencies]
+pytorch = "==2.14.1"
+torchvision = "==0.29.2"
+
+# CPU/MPS torch from conda-forge. Kept in a feature (not [dependencies]) so the
+# CUDA environment can omit it. conda-forge torchvision pairs with this torch so
+# cellpose does not pull an unpinned wheel from PyPI.
+[feature.cpu.dependencies]
+pytorch = { version = "==2.14.1", build = "cpu*" }
+torchvision = { version = "==0.29.2", build = "cpu*" }
+
+# CUDA torch and torchvision from the PyTorch cu130 index. Windows-only: no
+# osx-arm64 CUDA build exists, and the cu130 wheels are published for win-64.
+[feature.cuda]
+platforms = ["win-64"]
+
+[feature.cuda.pypi-dependencies]
+torch = { version = "==2.13.0", index = "https://download.pytorch.org/whl/cu130" }
+torchvision = { version = "==0.28.0", index = "https://download.pytorch.org/whl/cu130" }
+
+# Prediction, measurement, and analysis: the CiliaSCOPE capabilities every bundle
+# environment carries, resolved from the bundled application wheel plus the
+# deep-learning runners' PyPI dependencies. The model weights are not packages:
+# they sit in the install folder under models/<role>/<pack>/, so the package
+# manager never unpacks or caches them.
+[feature.runtime.pypi-dependencies]
+ciliascope = ">=0"
+# The public nnunetv2 release from PyPI, pinned exactly: CiliaSCOPE's trainers
+# (in the ciliascope wheel) subclass 2.8.0 and copy three of its methods, so
+# another release could change what they train. The bundle carries no nnU-Net
+# wheel, and the release cut refuses any other pin here.
+nnunetv2 = "==2.8.0"
+dynamic-network-architectures = ">=0.4.3"
+cellpose = ">=4.0"
+opencv-python-headless = ">=4.13"
+
+# Fine-tuning: the packages nnU-Net training reads its datasets and augments
+# them with, declared so the training environments carry them explicitly.
+[feature.train.pypi-dependencies]
+scikit-learn = ">=1.3"
+nibabel = ">=5.2"
+SimpleITK = ">=2.3"
+batchgeneratorsv2 = ">=0.3.2"
+
+[environments]
+# Default: the light workbench a cilium biologist installs: predict, measure,
+# analyze, with CUDA/CPU on Windows or MPS/CPU on macOS. No training stack.
+ciliascope = { features = ["runtime-torch", "runtime"] }
+# Fine-tuning on CPU/MPS.
+train = { features = ["cpu", "runtime", "train"], solve-group = "cpu" }
+# GPU fine-tuning on Windows/CUDA via the cu130 torch build.
+cuda = { features = ["cuda", "runtime", "train"] }
+
+[tasks]
+start = "napari -w ciliascope 'CiliaSCOPE Workbench'"
+update-app = "ciliascope-update download --install-root ."

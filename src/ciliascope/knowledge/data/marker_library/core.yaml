@@ -1,0 +1,305 @@
+# Core marker library entries.
+#
+# Each entry is one canonical biological marker the cohort-load and
+# channel-display logic can identify. Marker_ids are lowercase-kebab
+# stable identifiers; consumer registries (basal-body recipes,
+# bootstrap input bindings, the measurement engine) dispatch on
+# these values.
+#
+# Aliases are authored in ASCII-folded form against which incoming
+# channel names compare after `normalize_alias` runs (lowercase,
+# Greek glyphs mapped to their ASCII spellings, internal punctuation
+# collapsed to single hyphens). Authors writing channel names with
+# Greek letters (e.g. `γ-tubulin`) or capitalization (e.g. `ARL13B`)
+# resolve against the normalized aliases.
+#
+# `default_contrast_bounds` is null for every entry; the annotation
+# workflow leaves bound-seeding to the user. Calibration against the
+# cohort corpus can populate it per-marker without touching consumer
+# code.
+#
+# A null `primary_source` means that this entry has no verified
+# literature citation.
+
+entries:
+  - marker_id: dapi
+    display_name: DAPI
+    category: nucleus
+    aliases:
+      - dapi
+      - 4-6-diamidino-2-phenylindole
+      - diamidino-phenylindole
+    bindable: true
+    default_lut_id: blue
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      AT-rich minor-groove DNA stain. Workhorse nucleus counterstain
+      for fixed-cell immunofluorescence.
+
+  - marker_id: hoechst-33342
+    display_name: Hoechst 33342
+    category: nucleus
+    aliases:
+      - hoechst-33342
+      - hoechst-33342
+      - hoechst-h33342
+      - bisbenzimide-h-33342
+    bindable: true
+    default_lut_id: blue
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Bisbenzimide minor-groove DNA stain. Cell-permeant variant of
+      the Hoechst family; suitable for live-cell labeling.
+
+  - marker_id: hoechst-33258
+    display_name: Hoechst 33258
+    category: nucleus
+    aliases:
+      - hoechst-33258
+      - bisbenzimide-h-33258
+    bindable: true
+    default_lut_id: blue
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Bisbenzimide DNA stain; less cell-permeant than 33342.
+      Frequently appears in older fixed-cell protocols.
+
+  - marker_id: arl13b
+    display_name: ARL13B
+    category: cilium-body
+    aliases:
+      - arl13b
+      - arl-13b
+      - arl-13-b
+      - adp-ribosylation-factor-like-protein-13b
+    bindable: true
+    default_lut_id: green
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Small GTPase enriched in the ciliary membrane. Canonical
+      primary-cilium marker; a cilium model that records no stain of
+      its own reads the channel carrying this marker.
+
+  - marker_id: acetylated-tubulin
+    display_name: Acetylated α-tubulin
+    category: cilium-body
+    aliases:
+      - acetylated-tubulin
+      - acetylated-alpha-tubulin
+      - ac-tubulin
+      - ac-tub
+      - acetyl-tubulin
+    bindable: true
+    default_lut_id: green
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Lysine-40 acetylated α-tubulin marks long-lived microtubules,
+      including ciliary axonemes. Cilium-staining workhorse;
+      appears in centriole and midbody as well.
+
+  - marker_id: polyglutamylated-tubulin
+    display_name: Polyglutamylated tubulin
+    category: cilium-body
+    aliases:
+      - polyglutamylated-tubulin
+      - polyglu-tubulin
+      - glu-tubulin
+      - polye-tubulin
+      - gt335-epitope
+    bindable: true
+    default_lut_id: green
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Marks polyglutamylated microtubules in ciliary axonemes,
+      centrioles, and the mitotic spindle. The GT335 antibody is the
+      canonical reagent.
+
+  - marker_id: ift88
+    display_name: IFT88
+    category: cilium-body
+    aliases:
+      - ift88
+      - ift-88
+      - intraflagellar-transport-88
+      - tg737
+    bindable: true
+    default_lut_id: green
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Intraflagellar transport complex B component. Punctate staining
+      along the cilium and concentrated at the basal body.
+
+  - marker_id: smo
+    display_name: Smoothened
+    category: cilium-body
+    aliases:
+      - smo
+      - smoothened
+      - smoh
+    bindable: true
+    default_lut_id: red
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Seven-pass transmembrane Hedgehog signal transducer. Accumulates
+      in the ciliary membrane on pathway activation, so its intensity
+      inside the cilium is measured as a readout, not used to find the
+      cilium.
+
+  - marker_id: pericentrin
+    display_name: Pericentrin
+    category: centrosome
+    aliases:
+      - pericentrin
+      - pcnt
+      - kendrin
+    bindable: true
+    default_lut_id: red
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Pericentriolar material scaffold. Marks the basal body at the
+      ciliary base; the basal-body recipe registered in v0.1.x
+      consumes this channel.
+
+  - marker_id: gamma-tubulin
+    display_name: γ-tubulin
+    category: centrosome
+    aliases:
+      - gamma-tubulin
+      - g-tubulin
+      - tubg
+      - tubg1
+      - tubg2
+    bindable: true
+    default_lut_id: red
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      γ-tubulin ring complex; marks microtubule-organizing centers
+      including centrosomes and basal bodies. Distinct from
+      pericentrin; the rebuild does not collapse the two onto a
+      single channel role.
+
+  - marker_id: centrin-1
+    display_name: Centrin-1
+    category: centrosome
+    aliases:
+      - centrin-1
+      - cetn1
+      - centrin1
+    bindable: true
+    default_lut_id: red
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      EF-hand calcium-binding protein at the centriole lumen.
+      Marks the centriole pair; useful for basal-body localization
+      at higher resolution than pericentrin.
+
+  - marker_id: centrin-2
+    display_name: Centrin-2
+    category: centrosome
+    aliases:
+      - centrin-2
+      - cetn2
+      - centrin2
+    bindable: true
+    default_lut_id: red
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Centrin paralog; centriole-lumen localization. Most-used
+      centrin isoform in mammalian cell-biology protocols.
+
+  - marker_id: centrin-3
+    display_name: Centrin-3
+    category: centrosome
+    aliases:
+      - centrin-3
+      - cetn3
+      - centrin3
+    bindable: true
+    default_lut_id: red
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Centrin paralog with both centriolar and cytoplasmic pools.
+
+  - marker_id: dic
+    display_name: DIC
+    category: transmitted-light
+    aliases:
+      - dic
+      - differential-interference-contrast
+      - nomarski
+    bindable: true
+    default_lut_id: gray
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Differential interference contrast transmitted-light channel.
+      Carries no fluorescent marker identity; appears in the marker
+      library so cohort-load can identify and label DIC channels
+      without rejecting them as un-identified stains.
+
+  - marker_id: brightfield
+    display_name: Brightfield
+    category: transmitted-light
+    aliases:
+      - brightfield
+      - bright-field
+      - bf
+      - transmitted-light
+    bindable: true
+    default_lut_id: gray
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Conventional transmitted-light brightfield channel.
+
+  - marker_id: unknown-stain
+    display_name: Unknown stain
+    category: unidentified
+    aliases:
+      - unknown
+      - unidentified
+    bindable: false
+    default_lut_id: gray
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Sentinel entry for channels the alias resolver cannot identify.
+      `bindable: false` causes consumer registries (basal-body
+      recipes, bootstrap input bindings, the future measurement
+      engine) to refuse to register against this marker_id, so an
+      annotator must confirm or replace the identity before
+      downstream workflows can proceed.
+
+  - marker_id: derived-prior
+    display_name: Derived prior
+    category: derived
+    aliases: []
+    bindable: false
+    default_lut_id: gray
+    default_contrast_bounds: null
+    primary_source: null
+    notes: |
+      Identity for a channel plane the pipeline computes as an extra
+      network input (the nucleus prior) rather than a stain read off
+      the microscope. It carries no aliases because it is assigned by
+      the code that produces it, never matched from an incoming channel
+      name. `bindable: false` keeps measurement and recipe consumers
+      from treating it as a biological marker; the nnU-Net export
+      validator nonetheless admits it on the strength of its `derived`
+      category, so the prior plane exports under its own registered
+      identity instead of under a biological stain id. `primary_source`
+      is null by nature: a computed plane has no foundational stain
+      literature.

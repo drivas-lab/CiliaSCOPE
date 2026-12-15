@@ -1,0 +1,189 @@
+# Exploratory full measurement panel.
+#
+# This profile populates every measurable quantity so a researcher can
+# see the whole per-cilium panel on their own data without writing
+# Python. It is NOT the reported paper profile and must not be cited as
+# one. Two things separate it from a reported profile:
+#
+#   1. The per-quantity estimator picks are not settled. Length,
+#      curvature, and distribution shape each have several registered
+#      estimators whose relative accuracy at this corpus's pixel regime
+#      is the subject of an unfinished calibration. The picks below are
+#      the current best-supported ones, not a committed choice.
+#   2. Three parameter groups are first-principles values awaiting
+#      calibration on the annotated corpus, flagged individually below.
+#
+# Use it to explore what the panel measures. Do not read a number out
+# of it into a manuscript without checking which of the caveats below
+# applies to that column.
+preset:
+  name: full_panel_exploratory
+  title: Full panel
+  summary: >
+    Every measurable quantity, so the whole per-cilium panel is visible
+    on your own data without writing Python.
+  status: exploratory
+  caveat: >
+    Exploratory metrics; not for final reporting without review.
+profile_id: full_panel_exploratory
+field_aggregator:
+  # Image edges whose touching objects every statistic leaves out (top,
+  # bottom, left, right); none here. Each count follows its own object: a
+  # nucleus on an excluded edge leaves the nucleus counts, a cilium on one
+  # leaves the per-cilium statistics, a counted nucleus is still ciliated by
+  # a linked cilium the frame cuts, and an interior cilium still counts when
+  # its nucleus touches an excluded edge. The objects keep their rows, named
+  # in excluded_by. The Measure tab or --exclude-edge can state edges for a run.
+  excluded_edges: []
+ciliation_eligibility:
+  # Machine-assigned parentage counts as well as hand-made links: a field a
+  # model segmented and linked carries no hand-made link, and whether its
+  # parentage is good enough is the researcher's judgment about their own
+  # data. Each per-cilium row names its link source, so a reader can still
+  # tell which rate rests on machine assignment.
+  accepted_parent_assignment_sources:
+  - annotator
+  - orphan
+  - proximity_predicted
+  - proximity_predicted_demoted
+  - model_cascade
+  - model_cascade_demoted
+  unresolved_parent_policy: excluded_from_numerator
+  multiple_cilia_per_nucleus_policy: numerator_once
+local_nucleus_density:
+  # Left off: the radius and distance mode have no documented value, and
+  # inventing one would put a fabricated spatial scale into every row.
+  # A user who wants local density supplies the radius their own field
+  # geometry justifies.
+  enabled: false
+  radius_um: null
+  distance_mode: null
+  include_self: null
+estimators:
+  skeleton_path:
+    estimator_id: skeletonize
+    quantity: skeleton_path
+    parameters: {}
+    version: 1.0.0
+  length:
+    estimator_id: bspline
+    quantity: length
+    parameters: {}
+    version: 1.0.0
+  curvature:
+    estimator_id: bspline
+    quantity: curvature
+    parameters:
+      trim_k: 3
+      noise_sigma_floor_um: 0.0
+    version: 1.0.0
+  tangent:
+    estimator_id: bspline
+    quantity: tangent
+    parameters:
+      trim_k: 3
+      noise_sigma_floor_um: 0.0
+    version: 1.0.0
+  width:
+    estimator_id: edt_path
+    quantity: width
+    parameters:
+      endpoint_fraction: 0.1
+    version: 1.0.0
+  intensity_profile:
+    estimator_id: disk_average
+    quantity: intensity_profile
+    parameters:
+      # UNCALIBRATED. A declared local averaging aperture, not an
+      # optical derivation. 0.25 um radius gives a 0.5 um sampling disk,
+      # which clears the ~0.25 um diffraction-limited cilium width the
+      # averaging window must exceed. The value a reported profile
+      # should use is still open and needs an aperture-sensitivity
+      # study.
+      radius_um: 0.25
+      # The base and tip windows are the first and last tenth of the
+      # arclength. Declared here rather than assumed, so the value that
+      # produced a number is visible in the profile that produced it.
+      endpoint_fraction: 0.1
+      # UNCALIBRATED. The fixed length of the base, neck and tip windows
+      # the end-enrichment ratios are read from: about two
+      # diffraction-limited cilium widths (~0.25 um), wide enough to hold
+      # a blurred end compartment and narrow enough to stay off the
+      # shaft. No published standard exists for this window, and its
+      # sensitivity has not been measured. A cilium shorter than four
+      # windows (2 um) has no such ratio.
+      end_window_um: 0.5
+    version: 1.0.0
+  tip_base:
+    estimator_id: base_point_then_nucleus_proximity
+    quantity: tip_base
+    parameters: {}
+    version: 1.0.0
+  orientation:
+    estimator_id: base_tip
+    quantity: orientation
+    parameters: {}
+    version: 1.0.0
+  distribution_shape:
+    estimator_id: nucleus_anchored
+    quantity: distribution_shape
+    parameters:
+      # UNCALIBRATED. The local-background annulus geometry. The
+      # separation band clears the point-spread skirt so the annulus
+      # does not sample the cilium itself; one Airy radius across the
+      # plausible objective and emission range for this corpus spans
+      # 0.21-0.32 um, and 0.30 um covers the conservative end. The
+      # annulus starts where that band ends. The 1.00 um outer edge
+      # keeps enough pixels for a stable median on the shortest cilia
+      # while staying inside the typical gap to a neighbouring cilium.
+      # These are first-principles values, not measurements on the
+      # corpus; a sweep over the annotated corpus is what replaces them.
+      inner_radius_um: 0.3
+      outer_radius_um: 1.0
+      separation_band_um: 0.3
+      min_pixels_for_valid_background: 30
+    version: 1.0.0
+  area_um2:
+    estimator_id: area_um2_regionprops
+    quantity: area_um2
+    parameters: {}
+    version: 1.0.0
+  perimeter_um:
+    estimator_id: perimeter_um_regionprops
+    quantity: perimeter_um
+    parameters: {}
+    version: 1.0.0
+  form_factor:
+    estimator_id: form_factor_regionprops
+    quantity: form_factor
+    parameters: {}
+    version: 1.0.0
+  eccentricity:
+    estimator_id: eccentricity_regionprops
+    quantity: eccentricity
+    parameters: {}
+    version: 1.0.0
+  axis_major_length_um:
+    estimator_id: axis_major_length_um_regionprops
+    quantity: axis_major_length_um
+    parameters: {}
+    version: 1.0.0
+  axis_minor_length_um:
+    estimator_id: axis_minor_length_um_regionprops
+    quantity: axis_minor_length_um
+    parameters: {}
+    version: 1.0.0
+  intensity_within_mask:
+    estimator_id: masked_reduction
+    quantity: intensity_within_mask
+    parameters: {}
+    version: 1.0.0
+  background_subtracted_intensity:
+    estimator_id: local_ring_median
+    quantity: background_subtracted_intensity
+    parameters:
+      growth_um: 0.25
+      ring_gap_um: 0.13
+      ring_width_um: 1.5
+      bin_um: 0.25
+    version: 1.0.0
